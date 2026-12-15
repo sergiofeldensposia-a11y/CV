@@ -14,7 +14,9 @@ python3 -m http.server 8080
 
 ## O que é cada arquivo
 
-- **PROMPT.md** — prompt estruturado (contexto, objetivo, regras, Design System estilo Airbnb) para colar no Composer do Cursor e regenerar ou iterar o painel.
-- **dashboard.html** — a primeira versão já gerada a partir desse prompt (HTML + CSS + JS em um único arquivo).
+- **PROMPT.md** — prompt estruturado (contexto, objetivo, regras, Design System copiado do GetDesign.md Airbnb) para colar no Composer.
+- **dashboard.html** — HTML + CSS + JS em um único arquivo, com os mesmos tokens.
 
-Os dados são fictícios. Próximos passos sugeridos estão no final do `PROMPT.md` (região, rótulos, multi-select, prints, depois Supabase e GetDesign em projetos antigos).
+Fonte da paleta: [GetDesign.md Airbnb](https://getdesign.md/airbnb/design-md) (YAML: [jsDelivr airbnb.md](https://cdn.jsdelivr.net/npm/getdesign@0.6.25/templates/airbnb.md)). O GetDesign.md Supabase ([página](https://getdesign.md/supabase/design-md)) fica para conectar dados depois — não é a paleta deste painel.
+
+Os dados são fictícios. Sem credenciais de Supabase neste repositório.
