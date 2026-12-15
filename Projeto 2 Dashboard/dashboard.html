@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Central de movimentações — LogiVale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* GetDesign.md Airbnb — https://getdesign.md/airbnb/design-md
+         YAML: https://cdn.jsdelivr.net/npm/getdesign@0.6.25/templates/airbnb.md */
+      --color-primary: #ff385c;
+      --color-primary-active: #e00b41;
+      --color-primary-disabled: #ffd1da;
+      --color-error: #c13515;
+      --color-error-hover: #b32505;
+      --color-luxe: #460479;
+      --color-plus: #92174d;
+      --color-ink: #222222;
+      --color-body: #3f3f3f;
+      --color-muted: #6a6a6a;
+      --color-muted-soft: #929292;
+      --color-hairline: #dddddd;
+      --color-hairline-soft: #ebebeb;
+      --color-border-strong: #c1c1c1;
+      --color-canvas: #ffffff;
+      --color-surface-soft: #f7f7f7;
+      --color-surface-strong: #f2f2f2;
+      --color-on-primary: #ffffff;
+      --color-legal-link: #428bff;
+      --color-scrim: #000000;
+      --font-sans: 'DM Sans', Circular, -apple-system, system-ui, Roboto, 'Helvetica Neue', sans-serif;
+      --rounded-sm: 8px;
+      --rounded-md: 14px;
+      --rounded-lg: 20px;
+      --rounded-xl: 32px;
+      --rounded-full: 9999px;
+      --shadow-float: rgba(0, 0, 0, 0.02) 0 0 0 1px, rgba(0, 0, 0, 0.04) 0 2px 6px 0, rgba(0, 0, 0, 0.1) 0 4px 8px 0;
+      --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px #222222;
+      --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+      --ease-enter: cubic-bezier(0.1, 0.9, 0.2, 1);
+      --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+      --dur-press: 180ms;
+      --dur-snappy: 290ms;
+      --dur-standard: 450ms;
+      --header-h: 80px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      color: var(--color-ink);
+      background: var(--color-canvas);
+      font-size: 16px;
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    button, input { font-family: inherit; }
+    button { cursor: pointer; }
+    a { color: var(--color-ink); font-weight: 600; }
+    :focus-visible { outline: none; box-shadow: var(--focus-ring); }
+    .skip {
+      position: absolute; left: -999px; top: 0;
+    }
+    .skip:focus { left: 16px; top: 16px; z-index: 80; background: #fff; padding: 8px 16px; border-radius: 8px; }
+
+    .app { max-width: 1440px; margin: 0 auto; padding: 0 24px 64px; }
+    @media (min-width: 744px) { .app { padding: 0 40px 80px; } }
+
+    header.top {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--color-hairline-soft);
+      margin: 0 -24px;
+      padding: 0 24px;
+    }
+    @media (min-width: 744px) {
+      header.top { margin: 0 -40px; padding: 0 40px; }
+    }
+    .top-inner {
+      height: var(--header-h);
+      display: flex; align-items: center; gap: 16px;
+      max-width: 1440px; margin: 0 auto;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .mark {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--color-primary);
+      box-shadow: var(--shadow-float);
+      display: grid; place-items: center; flex: 0 0 auto;
+    }
+    .mark svg { width: 18px; height: 18px; }
+    .brand h1 {
+      margin: 0; font-size: 16px; font-weight: 600; line-height: 20px; letter-spacing: -0.01em;
+    }
+    .brand p {
+      margin: 0; font-size: 12px; line-height: 16px; color: var(--color-muted); font-weight: 500;
+    }
+    .top-meta { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 40px; padding: 0 14px;
+      border: 1px solid var(--color-hairline);
+      border-radius: var(--rounded-full);
+      background: #fff; font-size: 14px; font-weight: 500; color: var(--color-ink);
+      transition: background var(--dur-snappy) var(--ease-standard), box-shadow var(--dur-snappy) var(--ease-standard), transform var(--dur-press) var(--ease-standard);
+    }
+    .pill:hover { background: var(--color-surface-soft); box-shadow: var(--shadow-float); }
+    .pill:active { transform: scale(0.96); }
+    .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-primary); }
+    .credit { display: none; font-size: 12px; color: var(--color-muted); max-width: 280px; text-align: right; }
+    @media (min-width: 950px) { .credit { display: block; } }
+
+    .hero { padding: 32px 0 8px; }
+    .hero h2 {
+      margin: 0 0 8px; font-size: 32px; line-height: 36px; font-weight: 600; letter-spacing: -0.01em;
+    }
+    .hero .lead { margin: 0; color: var(--color-muted); font-size: 16px; max-width: 52ch; }
+
+    .filters {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      padding: 20px 0 8px;
+      position: relative; z-index: 20;
+    }
+    .search {
+      flex: 1 1 220px; min-width: 180px; height: 48px;
+      border: 1px solid var(--color-hairline); border-radius: var(--rounded-full);
+      padding: 0 16px 0 42px; font-size: 14px; color: var(--color-ink);
+      background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%236A6A6A' stroke-width='1.6'%3E%3Ccircle cx='8' cy='8' r='5.5'/%3E%3Cpath d='M12.2 12.2 16 16' stroke-linecap='round'/%3E%3C/svg%3E") 14px 50% no-repeat;
+      transition: box-shadow var(--dur-snappy) var(--ease-standard), border-color var(--dur-snappy) var(--ease-standard);
+    }
+    .search:focus { outline: none; box-shadow: var(--focus-ring); border-color: var(--color-ink); }
+    .ms { position: relative; }
+    .ms-btn {
+      height: 48px; padding: 0 16px; border-radius: var(--rounded-full);
+      border: 1px solid var(--color-hairline); background: #fff;
+      font-size: 14px; font-weight: 500; color: var(--color-ink);
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: background var(--dur-snappy) var(--ease-standard), box-shadow var(--dur-snappy) var(--ease-standard), transform var(--dur-press) var(--ease-standard);
+    }
+    .ms-btn:hover { background: var(--color-surface-soft); }
+    .ms-btn:active { transform: scale(0.96); }
+    .ms-btn[aria-expanded="true"] {
+      background: #fff; box-shadow: var(--shadow-float); border-color: transparent;
+    }
+    .ms-btn .count {
+      min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+      background: var(--color-ink); color: #fff; font-size: 11px; font-weight: 600;
+      display: inline-grid; place-items: center;
+    }
+    .ms-btn .count.empty { background: var(--color-hairline); color: var(--color-ink); }
+    .ms-panel {
+      position: absolute; top: calc(100% + 8px); left: 0; min-width: 260px;
+      max-width: min(320px, calc(100vw - 32px));
+      background: #fff; border-radius: var(--rounded-md);
+      box-shadow: var(--shadow-float); padding: 8px;
+      display: none; z-index: 30;
+      animation: pop var(--dur-snappy) var(--ease-enter);
+    }
+    .ms.open .ms-panel { display: block; }
+    @media (max-width: 743px) {
+      .filters { position: relative; }
+      .ms { position: static; }
+      .ms-panel {
+        left: 0; right: 0; min-width: 0; max-width: none; width: auto;
+        top: calc(100% + 4px);
+      }
+    }
+    .ms-panel label {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: 8px; font-size: 14px; font-weight: 500;
+      cursor: pointer;
+    }
+    .ms-panel label:hover { background: var(--color-surface-soft); }
+    .ms-panel input { accent-color: var(--color-primary); width: 16px; height: 16px; }
+    .ms-hint { padding: 4px 12px 8px; font-size: 12px; color: var(--color-muted); }
+    .seg {
+      display: inline-flex; background: var(--color-hairline-soft); border-radius: var(--rounded-full); padding: 4px;
+    }
+    .seg button {
+      height: 40px; padding: 0 14px; border: 0; background: transparent;
+      border-radius: var(--rounded-full); font-size: 14px; font-weight: 600; color: var(--color-muted);
+      transition: background var(--dur-snappy) var(--ease-standard), color var(--dur-snappy) var(--ease-standard), transform var(--dur-press) var(--ease-standard);
+    }
+    .seg button[aria-pressed="true"] { background: #fff; color: var(--color-ink); box-shadow: var(--shadow-float); }
+    .seg button:active { transform: scale(0.96); }
+    .btn-clear {
+      height: 48px; padding: 0 16px; border: 0; background: transparent;
+      font-size: 14px; font-weight: 600; text-decoration: underline; color: var(--color-ink);
+      border-radius: 8px;
+    }
+    .btn-clear:active { transform: scale(0.96); }
+
+    .kpis {
+      display: grid; grid-template-columns: 1fr; gap: 16px; padding: 16px 0 8px;
+    }
+    @media (min-width: 550px) { .kpis { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 744px) and (max-width: 1127px) {
+      .kpis { grid-template-columns: repeat(6, 1fr); }
+      .kpi { grid-column: span 2; }
+      .kpi:nth-child(4), .kpi:nth-child(5) { grid-column: span 3; }
+    }
+    @media (min-width: 1128px) { .kpis { grid-template-columns: repeat(5, 1fr); } }
+    .kpi {
+      background: #fff; border: 1px solid var(--color-hairline-soft); border-radius: var(--rounded-lg);
+      padding: 20px 20px 16px;
+      transition: box-shadow var(--dur-standard) var(--ease-standard), transform var(--dur-standard) var(--ease-enter);
+      animation: rise var(--dur-standard) var(--ease-enter) both;
+    }
+    .kpi:hover { box-shadow: var(--shadow-float); }
+    .kpi .label { margin: 0; font-size: 12px; font-weight: 500; color: var(--color-muted); }
+    .kpi .odo { margin: 8px 0 4px; height: 36px; display: flex; align-items: flex-end; gap: 0; overflow: hidden; max-width: 100%; }
+    .kpi .unit { font-size: 16px; font-weight: 600; margin-right: 4px; line-height: 1; padding-bottom: 4px; }
+    .kpi .punct { font-size: 26px; font-weight: 600; line-height: 1; }
+    .digit {
+      width: 0.72em; height: 1em; overflow: hidden; font-size: 26px; font-weight: 600; line-height: 1;
+      font-variant-numeric: tabular-nums; flex: 0 0 0.72em;
+    }
+    @media (min-width: 744px) and (max-width: 1127px) {
+      .digit, .kpi .punct { font-size: 22px; }
+    }
+    .digit span {
+      display: flex; flex-direction: column; transition: transform 700ms var(--ease-enter);
+    }
+    .digit span b { font-weight: 600; display: block; height: 1em; line-height: 1; }
+    .kpi .delta { margin: 0; font-size: 12px; font-weight: 500; color: var(--color-muted); }
+    .kpi .delta.up { color: var(--color-ink); }
+    .kpi .delta.down { color: var(--color-error); }
+
+    .grid-charts {
+      display: grid; gap: 16px; padding: 16px 0;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 744px) {
+      .grid-charts { grid-template-columns: 1.4fr 1fr; }
+      .chart-flow { grid-column: 1 / -1; }
+    }
+    @media (min-width: 1128px) {
+      .grid-charts { grid-template-columns: 1.5fr 0.9fr 1.1fr; }
+      .chart-flow { grid-column: auto; }
+    }
+    .card {
+      background: #fff; border: 1px solid var(--color-hairline-soft); border-radius: var(--rounded-lg);
+      padding: 20px 20px 12px; min-height: 320px;
+      animation: rise var(--dur-standard) var(--ease-enter) both;
+    }
+    .card h3 { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
+    .card .sub { margin: 0 0 12px; font-size: 12px; color: var(--color-muted); font-weight: 500; }
+    .chart { width: 100%; height: 240px; display: block; }
+    @media (max-width: 743px) { .chart { height: 280px; } }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px 16px; padding: 8px 0 4px; font-size: 12px; font-weight: 500; color: var(--color-muted); }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+    .split {
+      display: grid; gap: 16px; padding: 0 0 16px;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 950px) { .split { grid-template-columns: 1fr 1.2fr; } }
+    .action {
+      display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: start;
+      padding: 14px 0; border-bottom: 1px solid var(--color-hairline-soft);
+    }
+    .action:last-child { border-bottom: 0; }
+    .action .ico {
+      width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--color-primary-disabled); color: var(--color-primary-active);
+    }
+    .action .ico.warn { background: var(--color-primary-disabled); color: var(--color-error); }
+    .action .ico.ok { background: var(--color-surface-soft); color: var(--color-ink); }
+    .action .ico.info { background: var(--color-surface-strong); color: var(--color-ink); }
+    .action h4 { margin: 0 0 4px; font-size: 14px; font-weight: 600; }
+    .action p { margin: 0; font-size: 13px; color: var(--color-muted); }
+    .tag {
+      font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: var(--rounded-full);
+      border: 1px solid var(--color-hairline); white-space: nowrap;
+    }
+
+    .table-wrap {
+      border: 1px solid var(--color-hairline-soft); border-radius: var(--rounded-lg); overflow: hidden;
+      animation: rise var(--dur-standard) var(--ease-enter) both;
+    }
+    .table-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 16px 20px; border-bottom: 1px solid var(--color-hairline-soft);
+    }
+    .table-head h3 { margin: 0; font-size: 16px; font-weight: 600; }
+    .table-head span { font-size: 13px; color: var(--color-muted); font-weight: 500; }
+    .table-hint { display: none; margin: 0; padding: 0 20px 10px; font-size: 12px; color: var(--color-muted); }
+    @media (min-width: 744px) and (max-width: 1127px) { .table-hint { display: block; } }
+    .scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 860px; }
+    th, td { text-align: left; padding: 14px 16px; font-size: 14px; border-bottom: 1px solid var(--color-hairline-soft); white-space: nowrap; }
+    th {
+      font-size: 12px; font-weight: 600; color: var(--color-muted); background: var(--color-surface-soft);
+      cursor: pointer; user-select: none;
+    }
+    th:hover { color: var(--color-ink); }
+    tbody tr { cursor: pointer; transition: background var(--dur-snappy) var(--ease-standard); }
+    tbody tr:hover { background: var(--color-surface-soft); }
+    tbody tr:last-child td { border-bottom: 0; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: var(--rounded-full);
+    }
+    .badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .b-entrada { background: var(--color-surface-strong); color: var(--color-ink); }
+    .b-saida { background: var(--color-primary-disabled); color: var(--color-primary-active); }
+    .b-entregue { background: var(--color-surface-soft); color: var(--color-ink); }
+    .b-transito { background: var(--color-surface-soft); color: var(--color-legal-link); }
+    .b-aguardando { background: var(--color-surface-strong); color: var(--color-muted); }
+    .b-atraso { background: var(--color-primary-disabled); color: var(--color-error); }
+    .b-devolucao { background: var(--color-surface-soft); color: var(--color-plus); }
+    .prio-alta { color: var(--color-error); font-weight: 600; }
+    .prio-media { color: var(--color-body); font-weight: 600; }
+    .prio-baixa { color: var(--color-muted); font-weight: 500; }
+    .cards-mobile { display: none; }
+    @media (max-width: 743px) {
+      .scroll { display: none; }
+      .cards-mobile { display: grid; gap: 8px; padding: 12px; }
+      .m-card {
+        border: 1px solid var(--color-hairline-soft); border-radius: var(--rounded-md); padding: 14px;
+        display: grid; gap: 6px; width: 100%;
+        background: #fff; color: inherit; font: inherit; text-align: left;
+        appearance: none; -webkit-appearance: none;
+        transition: background var(--dur-snappy) var(--ease-standard);
+      }
+      .m-card:hover, .m-card:active { background: var(--color-surface-soft); }
+      .m-card header { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+      .m-card strong { font-size: 14px; }
+      .m-card p { margin: 0; font-size: 13px; color: var(--color-muted); text-align: left; }
+    }
+
+    .drawer-scrim {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 50;
+      opacity: 0; pointer-events: none; transition: opacity 200ms var(--ease-standard);
+    }
+    .drawer-scrim.on { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 0; right: 0; height: 100%; width: min(420px, 100%);
+      background: #fff; z-index: 60; border-radius: 24px 0 0 24px;
+      box-shadow: var(--shadow-float);
+      transform: translateX(110%);
+      transition: transform 400ms var(--ease-enter);
+      display: flex; flex-direction: column;
+    }
+    .drawer.on { transform: translateX(0); }
+    .drawer header {
+      height: 64px; display: flex; align-items: center; gap: 8px;
+      padding: 0 12px; border-bottom: 1px solid var(--color-hairline-soft); flex: 0 0 auto;
+    }
+    .drawer header h3 { margin: 0; font-size: 16px; font-weight: 600; flex: 1; }
+    .icon-btn {
+      width: 40px; height: 40px; border: 0; background: transparent; border-radius: 50%;
+      display: grid; place-items: center;
+    }
+    .icon-btn:hover { background: var(--color-surface-soft); }
+    .drawer .body { padding: 20px 24px 32px; overflow: auto; flex: 1; }
+    .kv { display: grid; grid-template-columns: 120px 1fr; gap: 8px 12px; font-size: 14px; padding: 12px 0; border-bottom: 1px solid var(--color-hairline-soft); }
+    .kv dt { color: var(--color-muted); font-weight: 500; }
+    .kv dd { margin: 0; font-weight: 500; }
+    .drawer .cta {
+      margin-top: 20px; width: 100%; height: 48px; border: 0; border-radius: var(--rounded-sm);
+      background: var(--color-primary); color: var(--color-on-primary); font-size: 16px; font-weight: 600;
+      box-shadow: var(--shadow-float);
+      transition: background var(--dur-press) var(--ease-standard), transform var(--dur-press) var(--ease-standard);
+    }
+    .drawer .cta:hover { background: var(--color-primary-active); }
+    .drawer .cta:active { transform: scale(0.96); background: var(--color-primary-active); }
+
+    footer.foot {
+      margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-hairline-soft);
+      font-size: 12px; color: var(--color-muted); display: flex; flex-wrap: wrap; gap: 8px 24px;
+    }
+
+    .empty { padding: 40px 20px; text-align: center; color: var(--color-muted); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes pop {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: none; }
+    }
+    .kpi:nth-child(1) { animation-delay: 40ms; }
+    .kpi:nth-child(2) { animation-delay: 80ms; }
+    .kpi:nth-child(3) { animation-delay: 120ms; }
+    .kpi:nth-child(4) { animation-delay: 160ms; }
+    .kpi:nth-child(5) { animation-delay: 200ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div class="app">
+    <header class="top">
+      <div class="top-inner">
+        <div class="brand">
+          <span class="mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 12h6l2-6 3 12 2-6h3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div>
+            <h1>Central de movimentações</h1>
+            <p>LogiVale · vendas e logística</p>
+          </div>
+        </div>
+        <div class="top-meta">
+          <span class="pill"><span class="dot"></span> Dados fictícios · dez. 2026</span>
+          <p class="credit">Sérgio Roberto Feldens · pós em estratégia e soluções em IA (IA Buildir / Anhanguera)</p>
+        </div>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section class="hero">
+        <h2>Todas as movimentações, em um só lugar</h2>
+        <p class="lead">Filtre entradas e saídas, acompanhe entregas por região e priorize o que está fora do SLA. Números do período ativo atualizam na hora.</p>
+      </section>
+
+      <section class="filters" aria-label="Filtros">
+        <input class="search" id="q" type="search" placeholder="Buscar id ou cliente" autocomplete="off" />
+
+        <div class="ms" id="ms-tipo">
+          <button type="button" class="ms-btn" aria-expanded="false" aria-haspopup="true">
+            Tipo <span class="count empty" data-count>0</span>
+          </button>
+          <div class="ms-panel" role="group" aria-label="Tipo de movimentação">
+            <p class="ms-hint">Multi-seleção. Vazio = todos.</p>
+            <label><input type="checkbox" value="entrada" /> Entrada</label>
+            <label><input type="checkbox" value="saida" /> Saída</label>
+          </div>
+        </div>
+
+        <div class="ms" id="ms-regiao">
+          <button type="button" class="ms-btn" aria-expanded="false" aria-haspopup="true">
+            Região <span class="count empty" data-count>0</span>
+          </button>
+          <div class="ms-panel" role="group" aria-label="Região"></div>
+        </div>
+
+        <div class="ms" id="ms-status">
+          <button type="button" class="ms-btn" aria-expanded="false" aria-haspopup="true">
+            Status <span class="count empty" data-count>0</span>
+          </button>
+          <div class="ms-panel" role="group" aria-label="Status de entrega"></div>
+        </div>
+
+        <div class="seg" role="group" aria-label="Período">
+          <button type="button" data-days="7">7 dias</button>
+          <button type="button" data-days="14" aria-pressed="true">14 dias</button>
+          <button type="button" data-days="30">30 dias</button>
+        </div>
+        <button type="button" class="btn-clear" id="clear">Limpar filtros</button>
+      </section>
+      <p class="sr" id="live" aria-live="polite"></p>
+
+      <section class="kpis" aria-label="Indicadores">
+        <article class="kpi">
+          <p class="label">Movimentações</p>
+          <div class="odo" id="kpi-n" data-format="int"></div>
+          <p class="delta" id="kpi-n-d"></p>
+        </article>
+        <article class="kpi">
+          <p class="label">Valor das saídas</p>
+          <div class="odo" id="kpi-out" data-format="brl"></div>
+          <p class="delta" id="kpi-out-d"></p>
+        </article>
+        <article class="kpi">
+          <p class="label">Valor das entradas</p>
+          <div class="odo" id="kpi-in" data-format="brl"></div>
+          <p class="delta" id="kpi-in-d"></p>
+        </article>
+        <article class="kpi">
+          <p class="label">No prazo</p>
+          <div class="odo" id="kpi-sla" data-format="pct"></div>
+          <p class="delta" id="kpi-sla-d"></p>
+        </article>
+        <article class="kpi">
+          <p class="label">Entregas em atraso</p>
+          <div class="odo" id="kpi-late" data-format="int"></div>
+          <p class="delta" id="kpi-late-d"></p>
+        </article>
+      </section>
+
+      <section class="grid-charts" aria-label="Gráficos">
+        <article class="card chart-flow">
+          <h3>Fluxo de movimentações</h3>
+          <p class="sub">Entradas e saídas por dia no período · valores rotulados nos picos</p>
+          <svg class="chart" id="chart-flow" viewBox="0 0 640 240" role="img" aria-label="Gráfico de linhas de entradas e saídas"></svg>
+          <div class="legend">
+            <span><i style="background:#222222"></i>Entrada</span>
+            <span><i style="background:#ff385c"></i>Saída</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Status de entrega</h3>
+          <p class="sub">Distribuição das movimentações filtradas</p>
+          <svg class="chart" id="chart-donut" viewBox="0 0 320 240" role="img" aria-label="Gráfico de rosca de status"></svg>
+        </article>
+        <article class="card">
+          <h3>Por região</h3>
+          <p class="sub">Volume (unidades) e valor movimentado</p>
+          <svg class="chart" id="chart-region" viewBox="0 0 360 240" role="img" aria-label="Barras por região"></svg>
+        </article>
+      </section>
+
+      <section class="split">
+        <article class="card" id="prioridades">
+          <h3>Ação prioritária</h3>
+          <p class="sub">O que pede decisão agora, com base nos filtros</p>
+          <div id="actions"></div>
+        </article>
+        <article class="card">
+          <h3>Leitura do recorte</h3>
+          <p class="sub">Síntese automática para apoio à decisão</p>
+          <div id="insight" style="font-size:15px;line-height:1.55"></div>
+        </article>
+      </section>
+
+      <section class="table-wrap" aria-labelledby="tbl-title">
+        <div class="table-head">
+          <h3 id="tbl-title">Movimentações</h3>
+          <span id="tbl-count"></span>
+        </div>
+        <p class="table-hint">Deslize a tabela para o lado para ver status, valor e prioridade.</p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th data-sort="id">Id</th>
+                <th data-sort="data">Data</th>
+                <th data-sort="tipo">Tipo</th>
+                <th data-sort="cliente">Cliente / origem</th>
+                <th data-sort="regiao">Região</th>
+                <th data-sort="status">Status</th>
+                <th data-sort="valor">Valor</th>
+                <th data-sort="prioridade">Prioridade</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+        <div class="cards-mobile" id="mcards"></div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Projeto 2 · dashboard interno · dados fictícios para estudo</span>
+      <span>Sérgio Roberto Feldens · IA Buildir / Anhanguera</span>
+      <span>Paleta GetDesign.md Airbnb · getdesign.md/airbnb/design-md</span>
+    </footer>
+  </div>
+
+  <div class="drawer-scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-labelledby="drawer-title">
+    <header>
+      <button type="button" class="icon-btn" id="drawer-close" aria-label="Fechar detalhe">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="#222" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <h3 id="drawer-title">Detalhe</h3>
+    </header>
+    <div class="body" id="drawer-body"></div>
+  </aside>
+
+  <script>
+    (function () {
+      const REGIOES = [
+        'Vale do Taquari',
+        'Serra Gaúcha',
+        'Porto Alegre e RM',
+        'Litoral Norte',
+        'Noroeste',
+        'Centro do Estado',
+        'Santa Catarina',
+        'Paraná'
+      ];
+      const STATUS = [
+        { id: 'entregue', label: 'Entregue', cls: 'b-entregue', color: '#222222' },
+        { id: 'em_transito', label: 'Em trânsito', cls: 'b-transito', color: '#428bff' },
+        { id: 'aguardando', label: 'Aguardando', cls: 'b-aguardando', color: '#6a6a6a' },
+        { id: 'atraso', label: 'Em atraso', cls: 'b-atraso', color: '#c13515' },
+        { id: 'devolucao', label: 'Devolução', cls: 'b-devolucao', color: '#92174d' }
+      ];
+      const CLIENTES = [
+        'Mercado Central Lajeado', 'Vinícola Aurora Dist.', 'Farmácia São José',
+        'Atacado Serra Sul', 'Loja Estrela POA', 'CD Caxias Norte',
+        'Super Vale Encantado', 'Padaria Moinho', 'Eletro Sul Gramado',
+        'Hospital Bom Jesus', 'Rede Costa Doce', 'Agropecuária Cruz Alta'
+      ];
+      const CDS = ['CD Lajeado', 'CD Caxias', 'Hub POA', 'Hub Joinville', 'Hub Curitiba'];
+      const TRANSPORTES = ['RodoVale', 'Serra Express', 'Sul Cargo', 'Litoral Log', 'Própria'];
+      const CANAIS = ['B2B', 'E-commerce', 'Varejo', 'Contrato público'];
+      const TODAY = new Date(2026, 11, 15);
+
+      function mulberry32(a) {
+        return function () {
+          let t = a += 0x6D2B79F5;
+          t = Math.imul(t ^ t >>> 15, t | 1);
+          t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+          return ((t ^ t >>> 14) >>> 0) / 4294967296;
+        };
+      }
+      const rnd = mulberry32(20261215);
+      function pick(arr) { return arr[Math.floor(rnd() * arr.length)]; }
+      function statusByWeight() {
+        const x = rnd();
+        if (x < 0.48) return 'entregue';
+        if (x < 0.70) return 'em_transito';
+        if (x < 0.82) return 'aguardando';
+        if (x < 0.94) return 'atraso';
+        return 'devolucao';
+      }
+
+      const DATA = [];
+      for (let i = 0; i < 56; i++) {
+        const tipo = rnd() < 0.46 ? 'entrada' : 'saida';
+        const status = statusByWeight();
+        const d = new Date(TODAY);
+        d.setDate(TODAY.getDate() - Math.floor(rnd() * 30));
+        const prioridade = status === 'atraso' ? (rnd() < 0.6 ? 'alta' : 'media') : (rnd() < 0.15 ? 'alta' : rnd() < 0.5 ? 'media' : 'baixa');
+        const valor = Math.round((800 + rnd() * 48000) * 100) / 100;
+        const volume = 1 + Math.floor(rnd() * 48);
+        const sla = 12 + Math.floor(rnd() * 36);
+        const atraso = status === 'atraso' ? 4 + Math.floor(rnd() * 30) : 0;
+        const origem = tipo === 'entrada' ? pick(CLIENTES) : pick(CDS);
+        const destino = tipo === 'entrada' ? pick(CDS) : pick(CLIENTES);
+        DATA.push({
+          id: 'MOV-26-' + String(1040 + i).padStart(4, '0'),
+          data: d.toISOString().slice(0, 10),
+          tipo,
+          origem,
+          destino,
+          cliente: tipo === 'saida' ? destino : origem,
+          regiao: pick(REGIOES),
+          status,
+          valor,
+          volume,
+          prioridade,
+          transportadora: pick(TRANSPORTES),
+          canal: pick(CANAIS),
+          slaHoras: sla,
+          atrasoHoras: atraso,
+          sku: 'SKU-' + (4000 + Math.floor(rnd() * 900)),
+          obs: status === 'atraso' ? 'Janela de descarga estourada no destino.' : status === 'aguardando' ? 'Aguardando conferência no pátio.' : ''
+        });
+      }
+
+      const state = {
+        q: '',
+        tipos: [],
+        regioes: [],
+        status: [],
+        days: 14,
+        sort: { key: 'data', dir: -1 },
+        openMs: null
+      };
+
+      const $ = (s, el) => (el || document).querySelector(s);
+      const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+      const fmtBRL = n => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      const fmtKpiBrl = n => {
+        if (Math.abs(n) >= 1e6) return 'R$ ' + (n / 1e6).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' mi';
+        if (Math.abs(n) >= 1000) return 'R$ ' + (n / 1e3).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' mil';
+        return fmtBRL(n);
+      };
+      const fmtInt = n => Math.round(n).toLocaleString('pt-BR');
+      const fmtDate = iso => {
+        const [y, m, d] = iso.split('-');
+        return d + '/' + m + '/' + y;
+      };
+      const statusMeta = id => STATUS.find(s => s.id === id);
+
+      function fillChecks(rootId, items, valueKey, labelKey) {
+        const panel = $('#' + rootId + ' .ms-panel');
+        const hint = '<p class="ms-hint">Multi-seleção. Vazio = todos.</p>';
+        panel.innerHTML = hint + items.map(it => {
+          const v = typeof it === 'string' ? it : it[valueKey];
+          const l = typeof it === 'string' ? it : it[labelKey];
+          return '<label><input type="checkbox" value="' + v + '" /> ' + l + '</label>';
+        }).join('');
+      }
+      fillChecks('ms-regiao', REGIOES);
+      fillChecks('ms-status', STATUS, 'id', 'label');
+
+      function selected(rootId) {
+        return $$('#' + rootId + ' input:checked').map(i => i.value);
+      }
+      function setCount(rootId, n) {
+        const el = $('#' + rootId + ' [data-count]');
+        el.textContent = n;
+        el.classList.toggle('empty', n === 0);
+      }
+
+      $$('.ms-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const wrap = btn.parentElement;
+          const open = wrap.classList.contains('open');
+          $$('.ms').forEach(m => { m.classList.remove('open'); $('button', m).setAttribute('aria-expanded', 'false'); });
+          if (!open) {
+            wrap.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+      document.addEventListener('click', () => {
+        $$('.ms').forEach(m => { m.classList.remove('open'); $('button', m).setAttribute('aria-expanded', 'false'); });
+      });
+      $$('.ms-panel').forEach(p => p.addEventListener('click', e => e.stopPropagation()));
+
+      function inPeriod(iso) {
+        const d = new Date(iso + 'T12:00:00');
+        const from = new Date(TODAY);
+        from.setDate(TODAY.getDate() - state.days + 1);
+        return d >= from && d <= TODAY;
+      }
+
+      function filtered() {
+        const q = state.q.trim().toLowerCase();
+        return DATA.filter(r => {
+          if (!inPeriod(r.data)) return false;
+          if (state.tipos.length && !state.tipos.includes(r.tipo)) return false;
+          if (state.regioes.length && !state.regioes.includes(r.regiao)) return false;
+          if (state.status.length && !state.status.includes(r.status)) return false;
+          if (q) {
+            const blob = (r.id + ' ' + r.cliente + ' ' + r.origem + ' ' + r.destino + ' ' + r.sku).toLowerCase();
+            if (!blob.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      /* —— odômetro —— */
+      function odoHtml(str, spin) {
+        const m = str.match(/^(R\$\s*)?([\d.,]*)(\s*%|\s*mil|\s*mi)?$/);
+        const prefix = m && m[1] ? '<span class="unit">R$</span>' : (str.startsWith('R$') ? '<span class="unit">R$</span>' : '');
+        const core = m ? m[2] : str.replace(/^R\$\s*/, '').replace(/\s*(%|mil|mi)$/, '');
+        const suffixRaw = m && m[3] ? m[3].trim() : '';
+        const body = core.split('').map(ch => {
+          if (/[0-9]/.test(ch)) {
+            const strip = Array.from({ length: 10 }, (_, i) => '<b>' + i + '</b>').join('');
+            const y = spin ? ('-' + ch + 'em') : '0';
+            return '<div class="digit" data-d="' + ch + '"><span style="transform:translateY(' + y + ')">' + strip + '</span></div>';
+          }
+          return '<span class="punct">' + ch + '</span>';
+        }).join('');
+        const suffix = suffixRaw ? '<span class="unit" style="margin-left:4px">' + suffixRaw + '</span>' : '';
+        return prefix + body + suffix;
+      }
+      function formatKpi(value, format) {
+        if (format === 'brl') return fmtKpiBrl(value);
+        if (format === 'pct') return (Math.round(value * 10) / 10).toLocaleString('pt-BR') + '%';
+        return fmtInt(value);
+      }
+      function mountOdo(el, formatted, spin) {
+        el.innerHTML = odoHtml(formatted, spin);
+        if (!spin) {
+          requestAnimationFrame(() => {
+            $$('.digit', el).forEach(d => {
+              $('span', d).style.transform = 'translateY(-' + d.dataset.d + 'em)';
+            });
+          });
+        }
+      }
+      function animateOdo(el, value, format) {
+        const start = performance.now();
+        const dur = 950;
+        const from = Number(el.dataset.last || 0);
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) {
+          mountOdo(el, formatKpi(value, format), true);
+          el.dataset.last = String(value);
+          return;
+        }
+        function frame(t) {
+          const p = Math.min(1, (t - start) / dur);
+          const e = 1 - Math.pow(1 - p, 3);
+          const cur = from + (value - from) * e;
+          if (p < 1) {
+            el.innerHTML = '<span class="unit" style="font-size:26px;font-weight:600;line-height:32px;font-variant-numeric:tabular-nums">' + formatKpi(cur, format) + '</span>';
+            requestAnimationFrame(frame);
+          } else {
+            mountOdo(el, formatKpi(value, format), false);
+            el.dataset.last = String(value);
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+
+      function svgEl(name, attrs) {
+        const n = document.createElementNS('http://www.w3.org/2000/svg', name);
+        Object.entries(attrs || {}).forEach(([k, v]) => n.setAttribute(k, v));
+        return n;
+      }
+
+      function isNarrow() { return window.innerWidth < 744; }
+      function fsChart() { return isNarrow() ? 12 : 11; }
+
+      function drawFlow(rows) {
+        const svg = $('#chart-flow');
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+        const days = [];
+        for (let i = state.days - 1; i >= 0; i--) {
+          const d = new Date(TODAY);
+          d.setDate(TODAY.getDate() - i);
+          days.push(d.toISOString().slice(0, 10));
+        }
+        const inS = days.map(day => rows.filter(r => r.data === day && r.tipo === 'entrada').reduce((a, r) => a + r.volume, 0));
+        const outS = days.map(day => rows.filter(r => r.data === day && r.tipo === 'saida').reduce((a, r) => a + r.volume, 0));
+        const max = Math.max(1, ...inS, ...outS);
+        const W = isNarrow() ? 360 : 640, H = 240, pad = { l: 28, r: 12, t: 22, b: 40 };
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
+        const x = i => pad.l + (days.length === 1 ? iw / 2 : i * iw / (days.length - 1));
+        const y = v => pad.t + ih - (v / max) * ih;
+        const path = (arr) => arr.map((v, i) => (i ? 'L' : 'M') + x(i) + ' ' + y(v)).join(' ');
+        const area = (arr) => path(arr) + ' L ' + x(arr.length - 1) + ' ' + (pad.t + ih) + ' L ' + x(0) + ' ' + (pad.t + ih) + ' Z';
+        const fs = fsChart();
+
+        svg.appendChild(svgEl('path', { d: area(inS), fill: 'rgba(34,34,34,0.08)', stroke: 'none' }));
+        svg.appendChild(svgEl('path', { d: path(inS), fill: 'none', stroke: '#222222', 'stroke-width': '2.2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+        svg.appendChild(svgEl('path', { d: path(outS), fill: 'none', stroke: '#ff385c', 'stroke-width': '2.2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+
+        const nDays = days.length;
+        const maxLabels = isNarrow() ? 5 : (nDays > 20 ? 7 : nDays > 10 ? 8 : nDays);
+        const step = Math.max(1, Math.ceil((nDays - 1) / Math.max(1, maxLabels - 1)));
+        const shown = new Set();
+        for (let i = 0; i < nDays; i += step) shown.add(i);
+        shown.add(nDays - 1);
+        if (nDays > 1 && shown.has(nDays - 2) && shown.has(nDays - 1) && step > 1) shown.delete(nDays - 2);
+        days.forEach((day, i) => {
+          if (!shown.has(i)) return;
+          const t = svgEl('text', { x: x(i), y: H - 12, 'text-anchor': i === nDays - 1 ? 'end' : (i === 0 ? 'start' : 'middle'), fill: '#6A6A6A', 'font-size': String(fs), 'font-family': 'DM Sans, sans-serif' });
+          t.textContent = day.slice(8, 10) + '/' + day.slice(5, 7);
+          svg.appendChild(t);
+        });
+
+        function labelPeaks(arr, color) {
+          const peak = Math.max(...arr);
+          arr.forEach((v, i) => {
+            if (v <= 0) return;
+            if (v === peak || (i > 0 && i < arr.length - 1 && v >= arr[i - 1] && v >= arr[i + 1] && v > peak * 0.55)) {
+              svg.appendChild(svgEl('circle', { cx: x(i), cy: y(v), r: 3.2, fill: color }));
+              const t = svgEl('text', { x: x(i), y: y(v) - 10, 'text-anchor': 'middle', fill: '#222222', 'font-size': String(fs), 'font-weight': '600', 'font-family': 'DM Sans, sans-serif' });
+              t.textContent = v;
+              svg.appendChild(t);
+            }
+          });
+        }
+        labelPeaks(inS, '#222222');
+        labelPeaks(outS, '#ff385c');
+      }
+
+      function polar(cx, cy, r, a) {
+        return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+      }
+      function slicePath(cx, cy, r, ri, a0, a1) {
+        const sweep = a1 - a0;
+        if (sweep >= Math.PI * 2 - 1e-4) {
+          return {
+            d: ['M', cx, cy - r, 'A', r, r, 0, 1, 1, cx, cy + r, 'A', r, r, 0, 1, 1, cx, cy - r,
+                'M', cx, cy - ri, 'A', ri, ri, 0, 1, 0, cx, cy + ri, 'A', ri, ri, 0, 1, 0, cx, cy - ri].join(' '),
+            'fill-rule': 'evenodd'
+          };
+        }
+        const large = sweep > Math.PI ? 1 : 0;
+        const p0 = polar(cx, cy, r, a0), p1 = polar(cx, cy, r, a1);
+        const q0 = polar(cx, cy, ri, a0), q1 = polar(cx, cy, ri, a1);
+        return {
+          d: ['M', p0[0], p0[1], 'A', r, r, 0, large, 1, p1[0], p1[1], 'L', q1[0], q1[1], 'A', ri, ri, 0, large, 0, q0[0], q0[1], 'Z'].join(' ')
+        };
+      }
+
+      function drawDonut(rows) {
+        const svg = $('#chart-donut');
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+        const counts = STATUS.map(s => ({ ...s, n: rows.filter(r => r.status === s.id).length }));
+        const total = counts.reduce((a, c) => a + c.n, 0);
+        const cx = 100, cy = 120, r = 70, w = 24, ri = r - w;
+        const fs = fsChart();
+        const fsSm = Math.max(11, fs - 2);
+
+        if (!total) {
+          const attrs = slicePath(cx, cy, r, ri, 0, Math.PI * 2);
+          svg.appendChild(svgEl('path', Object.assign({ fill: '#EBEBEB' }, attrs)));
+          const z = svgEl('text', { x: cx, y: cy + 4, 'text-anchor': 'middle', fill: '#6A6A6A', 'font-size': '18', 'font-weight': '600', 'font-family': 'DM Sans, sans-serif' });
+          z.textContent = '0';
+          svg.appendChild(z);
+        } else {
+          let a0 = -Math.PI / 2;
+          counts.forEach(c => {
+            const ang = (c.n / total) * Math.PI * 2;
+            const a1 = a0 + ang;
+            if (c.n) {
+              const attrs = slicePath(cx, cy, r, ri, a0, a1);
+              svg.appendChild(svgEl('path', Object.assign({ fill: c.color }, attrs)));
+              const pct = Math.round((c.n / total) * 100);
+              if (pct >= 8) {
+                const mid = a0 + ang / 2;
+                const [lx, ly] = polar(cx, cy, (r + ri) / 2, mid);
+                const t = svgEl('text', { x: lx, y: ly + 4, 'text-anchor': 'middle', fill: '#fff', 'font-size': String(fsSm), 'font-weight': '600', 'font-family': 'DM Sans, sans-serif' });
+                t.textContent = pct + '%';
+                svg.appendChild(t);
+              }
+            }
+            a0 = a1;
+          });
+          const mid = svgEl('text', { x: cx, y: cy + 4, 'text-anchor': 'middle', fill: '#222', 'font-size': '20', 'font-weight': '600', 'font-family': 'DM Sans, sans-serif' });
+          mid.textContent = String(rows.length);
+          svg.appendChild(mid);
+          const sub = svgEl('text', { x: cx, y: cy + 20, 'text-anchor': 'middle', fill: '#6A6A6A', 'font-size': String(fsSm), 'font-family': 'DM Sans, sans-serif' });
+          sub.textContent = 'movimentações';
+          svg.appendChild(sub);
+        }
+
+        counts.forEach((c, i) => {
+          const y = 24 + i * 40;
+          svg.appendChild(svgEl('rect', { x: 188, y: y, width: 10, height: 10, rx: 2, fill: c.color }));
+          const t = svgEl('text', { x: 204, y: y + 10, fill: '#222', 'font-size': String(fsSm), 'font-family': 'DM Sans, sans-serif' });
+          t.textContent = c.label;
+          svg.appendChild(t);
+          const n = svgEl('text', { x: 204, y: y + 24, fill: '#6A6A6A', 'font-size': String(Math.max(10, fsSm - 1)), 'font-family': 'DM Sans, sans-serif' });
+          const pct = total ? Math.round((c.n / total) * 100) : 0;
+          n.textContent = c.n + ' · ' + pct + '%';
+          svg.appendChild(n);
+        });
+      }
+
+      function drawRegion(rows) {
+        const svg = $('#chart-region');
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+        const stats = REGIOES.map(name => {
+          const rs = rows.filter(r => r.regiao === name);
+          return { name, n: rs.reduce((a, r) => a + r.volume, 0), v: rs.reduce((a, r) => a + r.valor, 0), c: rs.length };
+        }).filter(s => s.c > 0).sort((a, b) => b.n - a.n);
+        const fs = fsChart();
+        const stacked = isNarrow();
+        const W = 360, rowH = stacked ? 42 : 28;
+        if (!stats.length) {
+          svg.setAttribute('viewBox', '0 0 360 120');
+          svg.style.height = '120px';
+          const t = svgEl('text', { x: 180, y: 64, 'text-anchor': 'middle', fill: '#6A6A6A', 'font-size': '13', 'font-family': 'DM Sans, sans-serif' });
+          t.textContent = 'Nenhum volume neste recorte.';
+          svg.appendChild(t);
+          return;
+        }
+        const max = Math.max(1, ...stats.map(s => s.n));
+        const H = 12 + stats.length * rowH;
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.style.height = H + 'px';
+        stats.forEach((s, i) => {
+          const y = 8 + i * rowH;
+          const t = svgEl('text', { x: 0, y: y + 12, fill: '#222', 'font-size': String(fs), 'font-weight': '500', 'font-family': 'DM Sans, sans-serif' });
+          t.textContent = s.name;
+          svg.appendChild(t);
+          const lab = svgEl('text', { x: W, y: y + 12, 'text-anchor': 'end', fill: '#222', 'font-size': String(fs), 'font-weight': '600', 'font-family': 'DM Sans, sans-serif' });
+          lab.textContent = s.n + ' un';
+          svg.appendChild(lab);
+          const barX = stacked ? 0 : 0;
+          const barY = stacked ? y + 18 : y + 4;
+          const barW = stacked ? W : 150;
+          if (!stacked) {
+            t.setAttribute('y', y + 14);
+            lab.setAttribute('x', 358);
+            svg.appendChild(svgEl('rect', { x: 150, y: y + 4, width: 150, height: 12, rx: 6, fill: '#F2F2F2' }));
+            svg.appendChild(svgEl('rect', { x: 150, y: y + 4, width: Math.max(6, (s.n / max) * 150), height: 12, rx: 6, fill: i === 0 ? '#ff385c' : '#222222' }));
+            t.setAttribute('x', '0');
+            lab.setAttribute('x', '358');
+          } else {
+            svg.appendChild(svgEl('rect', { x: barX, y: barY, width: barW, height: 10, rx: 5, fill: '#F2F2F2' }));
+            svg.appendChild(svgEl('rect', { x: barX, y: barY, width: Math.max(6, (s.n / max) * barW), height: 10, rx: 5, fill: i === 0 ? '#ff385c' : '#222222' }));
+          }
+        });
+      }
+
+      function renderActions(rows) {
+        const late = rows.filter(r => r.status === 'atraso').sort((a, b) => b.valor - a.valor);
+        const wait = rows.filter(r => r.status === 'aguardando');
+        const high = rows.filter(r => r.tipo === 'saida' && r.prioridade === 'alta' && r.status !== 'entregue');
+        const byReg = {};
+        late.forEach(r => { byReg[r.regiao] = (byReg[r.regiao] || 0) + 1; });
+        const topReg = Object.entries(byReg).sort((a, b) => b[1] - a[1])[0];
+        const items = [];
+        if (late.length) {
+          items.push({
+            ico: 'warn',
+            title: late.length + ' entrega' + (late.length > 1 ? 's' : '') + ' em atraso',
+            body: topReg ? (topReg[1] + ' em ' + topReg[0] + '. Maior valor: ' + late[0].id + ' · ' + fmtBRL(late[0].valor) + '.') : 'Priorize contato com a transportadora.',
+            tag: 'SLA'
+          });
+        }
+        if (wait.length) {
+          const vol = wait.reduce((a, r) => a + r.volume, 0);
+          items.push({
+            ico: 'info',
+            title: wait.length + ' ordem' + (wait.length > 1 ? 'ns' : '') + ' aguardando conferência',
+            body: vol + ' unidades paradas no pátio. Liberar entrada no CD reduz fila.',
+            tag: 'Pátio'
+          });
+        }
+        if (high.length) {
+          items.push({
+            ico: 'warn',
+            title: 'Saída de alta prioridade sem entrega',
+            body: high[0].id + ' · ' + high[0].cliente + ' · ' + fmtBRL(high[0].valor) + '. Confirmar janela com o cliente.',
+            tag: 'Receita'
+          });
+        }
+        const ret = rows.filter(r => r.status === 'devolucao');
+        if (ret.length) {
+          items.push({
+            ico: 'ok',
+            title: ret.length + ' devolução' + (ret.length > 1 ? 'ões' : '') + ' no recorte',
+            body: 'Reconferir NF e motivo antes de reexpedir. Valor envolvido: ' + fmtBRL(ret.reduce((a, r) => a + r.valor, 0)) + '.',
+            tag: 'Qualidade'
+          });
+        }
+        if (!rows.length) {
+          $('#actions').innerHTML = '<p class="empty" style="padding:16px 0">Sem dados neste recorte para priorizar.</p>';
+        } else {
+        if (!items.length) {
+          items.push({ ico: 'ok', title: 'Nada crítico neste recorte', body: 'SLAs estáveis. Use o período maior ou outras regiões para achar folgas.', tag: 'Ok' });
+        }
+        $('#actions').innerHTML = items.slice(0, 4).map(it =>
+          '<div class="action"><div class="ico ' + it.ico + '" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><div><h4>' + it.title + '</h4><p>' + it.body + '</p></div><span class="tag">' + it.tag + '</span></div>'
+        ).join('');
+        }
+
+        const nIn = rows.filter(r => r.tipo === 'entrada').length;
+        const nOut = rows.filter(r => r.tipo === 'saida').length;
+        const pct = rows.length ? Math.round((rows.filter(r => r.status !== 'atraso' && r.status !== 'devolucao').length / rows.length) * 100) : null;
+        const top = statsTop(rows);
+        const health = pct === null
+          ? 'Não há movimentações neste recorte — esvazie um filtro ou amplie o período.'
+          : (late.length ? '<strong>' + late.length + ' estão em atraso</strong> — este é o principal risco operacional do recorte. ' : 'Não há atrasos no recorte atual. ') +
+            'Cerca de <strong>' + pct + '%</strong> segue dentro de um fluxo saudável (sem atraso nem devolução).';
+        $('#insight').innerHTML =
+          '<p style="margin:0 0 12px">No período de <strong>' + state.days + ' dias</strong> há <strong>' + rows.length + ' movimentações</strong> (' + nIn + ' entradas · ' + nOut + ' saídas). ' + health + '</p>' +
+          '<p style="margin:0 0 12px">Maior volume: <strong>' + (top ? top.name : '—') + '</strong>' + (top ? ' (' + top.n + ' un · ' + fmtBRL(top.v) + ')' : '') + '. Use o multi-select de região para isolar a Serra ou o Vale e decidir reforço de frota.</p>' +
+          '<p style="margin:0;color:#6A6A6A;font-size:13px">Abra um registro (linha da tabela no computador, cartão no celular) para ver o detalhe e a ação sugerida.</p>';
+      }
+
+      function statsTop(rows) {
+        const map = {};
+        rows.forEach(r => {
+          if (!map[r.regiao]) map[r.regiao] = { name: r.regiao, n: 0, v: 0 };
+          map[r.regiao].n += r.volume;
+          map[r.regiao].v += r.valor;
+        });
+        return Object.values(map).sort((a, b) => b.n - a.n)[0];
+      }
+
+      function renderTable(rows) {
+        const key = state.sort.key;
+        const dir = state.sort.dir;
+        const sorted = rows.slice().sort((a, b) => {
+          let va = a[key], vb = b[key];
+          if (key === 'valor' || key === 'volume') return (va - vb) * dir;
+          va = String(va); vb = String(vb);
+          return va.localeCompare(vb, 'pt-BR') * dir;
+        });
+        $('#tbl-count').textContent = sorted.length + ' registro' + (sorted.length === 1 ? '' : 's') + ' · clique para detalhe';
+        $('#tbody').innerHTML = sorted.length ? sorted.map(r => {
+          const st = statusMeta(r.status);
+          return '<tr data-id="' + r.id + '">' +
+            '<td><strong>' + r.id + '</strong></td>' +
+            '<td>' + fmtDate(r.data) + '</td>' +
+            '<td><span class="badge ' + (r.tipo === 'entrada' ? 'b-entrada' : 'b-saida') + '">' + (r.tipo === 'entrada' ? 'Entrada' : 'Saída') + '</span></td>' +
+            '<td>' + r.cliente + '</td>' +
+            '<td>' + r.regiao + '</td>' +
+            '<td><span class="badge ' + st.cls + '">' + st.label + '</span></td>' +
+            '<td>' + fmtBRL(r.valor) + '</td>' +
+            '<td class="prio-' + r.prioridade + '">' + r.prioridade + '</td>' +
+            '</tr>';
+        }).join('') : '<tr><td colspan="8" class="empty">Nenhuma movimentação neste recorte. Esvaziar um filtro ou ampliar o período.</td></tr>';
+
+        $('#mcards').innerHTML = sorted.length ? sorted.map(r => {
+          const st = statusMeta(r.status);
+          return '<button type="button" class="m-card" data-id="' + r.id + '"><header><strong>' + r.id + '</strong><span class="badge ' + st.cls + '">' + st.label + '</span></header><p>' + (r.tipo === 'entrada' ? 'Entrada' : 'Saída') + ' · ' + r.regiao + ' · ' + fmtDate(r.data) + '</p><p>' + r.cliente + ' · ' + fmtBRL(r.valor) + '</p></button>';
+        }).join('') : '<p class="empty">Nenhuma movimentação neste recorte. Esvazie um filtro ou amplie o período.</p>';
+      }
+
+      function openDrawer(id) {
+        const r = DATA.find(x => x.id === id);
+        if (!r) return;
+        const st = statusMeta(r.status);
+        $('#drawer-title').textContent = r.id;
+        $('#drawer-body').innerHTML =
+          '<span class="badge ' + st.cls + '">' + st.label + '</span> ' +
+          '<span class="badge ' + (r.tipo === 'entrada' ? 'b-entrada' : 'b-saida') + '">' + (r.tipo === 'entrada' ? 'Entrada' : 'Saída') + '</span>' +
+          '<dl class="kv" style="margin-top:16px">' +
+          '<dt>Data</dt><dd>' + fmtDate(r.data) + '</dd>' +
+          '<dt>Cliente</dt><dd>' + r.cliente + '</dd>' +
+          '<dt>Origem</dt><dd>' + r.origem + '</dd>' +
+          '<dt>Destino</dt><dd>' + r.destino + '</dd>' +
+          '<dt>Região</dt><dd>' + r.regiao + '</dd>' +
+          '<dt>Canal</dt><dd>' + r.canal + '</dd>' +
+          '<dt>Transportadora</dt><dd>' + r.transportadora + '</dd>' +
+          '<dt>SKU</dt><dd>' + r.sku + '</dd>' +
+          '<dt>Volume</dt><dd>' + r.volume + ' un</dd>' +
+          '<dt>Valor</dt><dd>' + fmtBRL(r.valor) + '</dd>' +
+          '<dt>SLA</dt><dd>' + r.slaHoras + ' h' + (r.atrasoHoras ? ' · atraso de ' + r.atrasoHoras + ' h' : '') + '</dd>' +
+          '<dt>Prioridade</dt><dd class="prio-' + r.prioridade + '">' + r.prioridade + '</dd>' +
+          '</dl>' +
+          (r.obs ? '<p style="font-size:14px;color:#6A6A6A">' + r.obs + '</p>' : '') +
+          '<p style="font-size:14px;margin:16px 0 0"><strong>Ação sugerida.</strong> ' +
+          (r.status === 'atraso' ? 'Acionar ' + r.transportadora + ' e realocar janela no destino.' :
+            r.status === 'aguardando' ? 'Conferir pátio e liberar recebimento no WMS.' :
+            r.status === 'devolucao' ? 'Registrar motivo e decidir reexpedição ou crédito.' :
+            r.tipo === 'saida' ? 'Manter rastreio até a prova de entrega.' : 'Dar entrada no estoque e atualizar disponibilidade de venda.') +
+          '</p>' +
+          '<button type="button" class="cta" id="drawer-cta">Registrar acompanhamento</button>';
+        $('#scrim').hidden = false;
+        requestAnimationFrame(() => {
+          $('#scrim').classList.add('on');
+          $('#drawer').classList.add('on');
+        });
+        $('#drawer').setAttribute('aria-hidden', 'false');
+        $('#drawer-close').focus();
+        $('#drawer-cta').addEventListener('click', () => {
+          $('#drawer-cta').textContent = 'Acompanhamento registrado';
+        });
+      }
+      function closeDrawer() {
+        $('#scrim').classList.remove('on');
+        $('#drawer').classList.remove('on');
+        $('#drawer').setAttribute('aria-hidden', 'true');
+        setTimeout(() => { $('#scrim').hidden = true; }, 250);
+      }
+      $('#scrim').addEventListener('click', closeDrawer);
+      $('#drawer-close').addEventListener('click', closeDrawer);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+      $('#tbody').addEventListener('click', e => {
+        const tr = e.target.closest('tr');
+        if (tr && tr.dataset.id) openDrawer(tr.dataset.id);
+      });
+      $('#mcards').addEventListener('click', e => {
+        const b = e.target.closest('[data-id]');
+        if (b) openDrawer(b.dataset.id);
+      });
+
+      $$('th[data-sort]').forEach(th => {
+        th.addEventListener('click', () => {
+          const key = th.dataset.sort;
+          if (state.sort.key === key) state.sort.dir *= -1;
+          else { state.sort.key = key; state.sort.dir = 1; }
+          render();
+        });
+      });
+
+      function kpis(rows) {
+        const n = rows.length;
+        const out = rows.filter(r => r.tipo === 'saida').reduce((a, r) => a + r.valor, 0);
+        const inn = rows.filter(r => r.tipo === 'entrada').reduce((a, r) => a + r.valor, 0);
+        const late = rows.filter(r => r.status === 'atraso').length;
+        const healthy = rows.filter(r => r.status !== 'atraso' && r.status !== 'devolucao').length;
+        const sla = n ? (healthy / n) * 100 : 0;
+        animateOdo($('#kpi-n'), n, 'int');
+        animateOdo($('#kpi-out'), out, 'brl');
+        animateOdo($('#kpi-in'), inn, 'brl');
+        animateOdo($('#kpi-sla'), sla, 'pct');
+        animateOdo($('#kpi-late'), late, 'int');
+        const setDelta = (id, text, cls) => { const el = $(id); el.textContent = text; el.className = 'delta ' + cls; };
+        setDelta('#kpi-n-d', state.days + ' dias no recorte', '');
+        setDelta('#kpi-out-d', rows.filter(r => r.tipo === 'saida').length + ' saídas', 'up');
+        setDelta('#kpi-in-d', rows.filter(r => r.tipo === 'entrada').length + ' entradas', '');
+        setDelta('#kpi-sla-d', healthy + ' em fluxo regular', sla >= 80 ? '' : 'down');
+        setDelta('#kpi-late-d', late ? 'exige ação' : 'nenhum atraso', late ? 'down' : 'up');
+      }
+
+      function render() {
+        state.tipos = selected('ms-tipo');
+        state.regioes = selected('ms-regiao');
+        state.status = selected('ms-status');
+        setCount('ms-tipo', state.tipos.length);
+        setCount('ms-regiao', state.regioes.length);
+        setCount('ms-status', state.status.length);
+        const rows = filtered();
+        kpis(rows);
+        drawFlow(rows);
+        drawDonut(rows);
+        drawRegion(rows);
+        renderActions(rows);
+        renderTable(rows);
+        $('#live').textContent = rows.length + ' movimentações após os filtros.';
+      }
+
+      $('#q').addEventListener('input', e => { state.q = e.target.value; render(); });
+      $$('.ms-panel').forEach(p => p.addEventListener('change', render));
+      $$('.seg button').forEach(b => b.addEventListener('click', () => {
+        $$('.seg button').forEach(x => x.setAttribute('aria-pressed', 'false'));
+        b.setAttribute('aria-pressed', 'true');
+        state.days = Number(b.dataset.days);
+        render();
+      }));
+      $('#clear').addEventListener('click', () => {
+        state.q = '';
+        $('#q').value = '';
+        $$('.ms-panel input').forEach(i => { i.checked = false; });
+        $$('.seg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.days === '14' ? 'true' : 'false'));
+        state.days = 14;
+        render();
+      });
+
+      render();
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(render, 150);
+      });
+    })();
+  </script>
+</body>
+</html>
